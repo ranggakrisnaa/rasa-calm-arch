@@ -1,5 +1,22 @@
+# Environment
+.env
+.env.*
 
-models/
-*.pyc
+# Python
+.venv/
+.venv-*/
 __pycache__/
+*.pyc
+*.pyo
+*.pyd
+.python-version
+
+# Rasa
+models/
 .rasa/
+
+# Database
+db/*.db
+
+# OS
+.DS_Store

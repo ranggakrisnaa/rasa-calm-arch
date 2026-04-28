@@ -1,26 +1,52 @@
-# Finance Banking Agent Template
 
-A lightweight banking conversational agent template for the fictional **Fenlo Bank** that handles account management, card services, and money transfers.
+# Rasa Assistant
 
-## 🚀 What's Included
+This is your Rasa assistant project. Below are the basic commands to
+get started.
 
-This template provides a banking assistant with:
-- **Account Management**: Balance checking and statement downloads
-- **Card Services**: Card activation, blocking, replacement, and listing  
-- **Money Transfers**: Account-to-account transfers and third-party payments
-- **Contact Management**: Add, list, and remove trusted contacts
-- **Bill Management**: Bill payment reminders and scheduling
-- **Banking Knowledge**: FAQ system with Fenlo Bank documentation
+## Prerequisites
+Make sure you have [uv](https://docs.astral.sh/uv/) installed.
 
-## 📁 Directory Structure
+## Training the Assistant
 
-```
-├── actions/         # Custom Python logic for banking operations
-├── data/            # Banking conversation flows and training data
-├── domain/          # Banking agent configuration
-├── db/              # Mock JSON database for testing
-├── docs/            # Fenlo Bank knowledge base and FAQ documents
-├── prompts/         # LLM prompts for enhanced banking responses
-└── config.yml       # Training pipeline configuration
+To train your assistant with the current configuration and training data:
+
+```bash
+uv run rasa train
 ```
 
+This will create a model in the `models/` directory.
+
+## Testing the Assistant
+
+To test your assistant interactively in the command line:
+
+```bash
+uv run rasa inspect
+```
+
+## Running the Assistant
+
+To start the Rasa server:
+
+```bash
+uv run rasa run
+```
+
+The server will be available at `http://localhost:5005`.
+
+## Project Structure
+
+- `config.yml` - Configuration for your NLU pipeline and policies
+- `domain.yml` - Defines intents, entities, slots, responses, and actions
+- `data/` - Flows of your bot
+- `actions/` - Custom action code (if any)
+
+## Next Steps
+
+1. Customize your domain and flows
+2. Train your model with `rasa train`
+3. Test your assistant with `rasa inspect`
+4. Deploy your assistant with `rasa run`
+
+For more information, visit the [Rasa documentation](https://rasa.com/docs/).

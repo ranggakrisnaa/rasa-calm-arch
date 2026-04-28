@@ -11,7 +11,7 @@ policies:
 - name: FlowPolicy
 - name: EnterpriseSearchPolicy
   vector_store:
-    type: faiss
+    type: qdrant
     source: ./docs
   llm:
     model_group: openai-gpt-5-mini
