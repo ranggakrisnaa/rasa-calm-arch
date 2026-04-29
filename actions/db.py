@@ -11,6 +11,7 @@ from sqlalchemy import (
     ForeignKey,
     Numeric,
     String,
+    UniqueConstraint,
     create_engine,
     func,
 )
@@ -59,6 +60,7 @@ class AccountRow(Base):
 
 class ContactRow(Base):
     __tablename__ = "contacts"
+    __table_args__ = (UniqueConstraint("user_id", "handle", name="uq_contact_user_handle"),)
     id = Column(BigInteger, primary_key=True, autoincrement=True)
     user_id = Column(BigInteger, ForeignKey("users.id"), nullable=False)
     name = Column(String(100), nullable=False)
@@ -70,6 +72,7 @@ class ContactRow(Base):
 
 class CardRow(Base):
     __tablename__ = "cards"
+    __table_args__ = (UniqueConstraint("user_id", "number", name="uq_card_user_number"),)
     id = Column(BigInteger, primary_key=True, autoincrement=True)
     user_id = Column(BigInteger, ForeignKey("users.id"), nullable=False)
     name = Column(String(100), nullable=False)

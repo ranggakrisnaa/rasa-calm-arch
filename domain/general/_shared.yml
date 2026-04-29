@@ -36,10 +36,38 @@ slots:
 
 session_config:
   session_expiration_time: 60
-  carry_over_slots_to_new_session: true
+  carry_over_slots_to_new_session: false
 
 responses:
   utter_ask_continue_conversation:
     - text: "Ada hal lain yang bisa saya bantu?"
+      metadata:
+        rephrase: True
+
+  utter_ask_continue_interrupted_flow_confirmation:
+    - text: "Apakah Anda ingin melanjutkan {{context.interrupted_flow_options}}?"
+      metadata:
+        rephrase: True
+        template: jinja
+
+  utter_ask_interrupted_flow_to_continue:
+    - text: "Apakah Anda ingin melanjutkan {{context.interrupted_flow_options}}?"
+      metadata:
+        rephrase: True
+        template: jinja
+
+  utter_flow_cancelled_rasa:
+    - text: "Baik, menghentikan {{ context.canceled_name }}."
+      metadata:
+        rephrase: True
+        template: jinja
+
+  utter_can_do_something_else:
+    - text: "Ada hal lain yang ingin Anda lakukan?"
+      metadata:
+        rephrase: True
+
+  utter_closing_words:
+    - text: "Baik, saya siap membantu jika Anda membutuhkan bantuan lagi."
       metadata:
         rephrase: True
