@@ -23,6 +23,6 @@ responses:
 
   utter_invalid_payee:
     - text: |
-        I couldn't find {recipient_account} in your contacts list. 
-        You can only transfer money to people in your contacts. 
-        Would you like to add them as a contact first, or check your contacts list?
+        Saya tidak dapat menemukan {recipient_account} di daftar kontak Anda.
+        Anda hanya dapat mentransfer uang ke orang yang ada di kontak Anda.
+        Apakah Anda ingin menambahkannya sebagai kontak terlebih dahulu, atau memeriksa daftar kontak Anda?

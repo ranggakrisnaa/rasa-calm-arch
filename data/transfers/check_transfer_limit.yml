@@ -1,10 +1,10 @@
 flows:
   check_transfer_limit:
-    description: Memberikan informasi batas maksimal jumlah yang dapat dikirim atau ditransfer per transaksi, per hari, atau per bulan sesuai kebijakan rekening—bukan saldo tersedia saat ini.
+    description: Memberikan informasi batas nominal rupiah maksimum yang diizinkan kebijakan bank untuk dikirim dalam satu transaksi, satu hari, atau satu bulan. Hanya digunakan saat pengguna secara eksplisit bertanya tentang "batas transfer" atau "limit transfer"—bukan saat memilih jenis, waktu, atau frekuensi transfer.
     steps:
-
       - collect: transfer_limit_type
         description: Batas transfer harian atau bulanan.
+        ask_before_filling: true
 
       - action: check_transfer_limit
         next:

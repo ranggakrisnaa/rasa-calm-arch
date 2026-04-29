@@ -6,11 +6,14 @@ flows:
       - collect: statement_month
         description: "Bulan spesifik yang diinginkan pengguna untuk mutasi rekening."
         utter: utter_ask_statement_month
+        ask_before_filling: true
       - collect: statement_year
         description: "Tahun spesifik dari mutasi rekening yang diminta pengguna."
         utter: utter_ask_statement_year
+        ask_before_filling: true
       - collect: statement_format
         description: "Format file yang diinginkan untuk mutasi rekening: PDF atau CSV."
+        ask_before_filling: true
       - collect: confirmation
         description: "Konfirmasi apakah pengguna ingin melanjutkan; menerima True atau False, ya atau tidak."
         utter: utter_ask_statement_download_confirmation
