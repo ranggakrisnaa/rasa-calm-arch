@@ -1,19 +1,19 @@
 flows:
 
   move_money_between_accounts:
-    name: move money between accounts
-    description: Transfers money between user's own accounts.
+    name: pindah uang antar rekening
+    description: Mentransfer uang antar rekening milik pengguna sendiri.
     if: False
 
     steps:
       - collect: self_transfer_source_account
-        description: The user's source account from which the money will be transferred.
+        description: Rekening sumber pengguna yang akan digunakan untuk transfer.
         # rejections:
         #   - if: self_transfer_destination_account == slots.self_transfer_source_account
         #     utter: utter_accounts_invalid
 
       - collect: self_transfer_destination_account
-        description: The destination account that will receive the funds.
+        description: Rekening tujuan yang akan menerima dana.
         # rejections:
         #   - if: self_transfer_destination_account == slots.self_transfer_source_account
         #     utter: utter_accounts_invalid
@@ -21,8 +21,8 @@ flows:
       - id: ask_amount
         collect: amount_of_money
         description: |
-          The amount of money to transfer, without specifying the currency symbol
-          (e.g., 250.00).
+          Jumlah uang yang akan ditransfer, tanpa menyebutkan simbol mata uang
+          (contoh: 250.00).
 
       - action: check_transfer_funds
         next:
@@ -38,7 +38,7 @@ flows:
       - id: confirm_transfer
         collect: confirmation
         utter: utter_ask_self_transfer_final_confirmation
-        description: User confirmation to proceed with the transfer between their accounts; accepts True or False, yes or no.
+        description: Konfirmasi pengguna untuk melanjutkan transfer antar rekening; menerima True atau False, ya atau tidak.
         ask_before_filling: true
         next:
           - if: not slots.confirmation

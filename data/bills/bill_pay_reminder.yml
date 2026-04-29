@@ -1,18 +1,18 @@
 flows:
   bill_pay_reminder:
-    name: set up bill payment reminder
-    description: Help users set up automatic reminders for recurring bill payments.
+    name: atur pengingat pembayaran tagihan
+    description: Membantu pengguna mengatur pengingat otomatis untuk pembayaran tagihan berulang.
     steps:
       - collect: biller_name
-        description: The name of the company or person the bill is paid to.
+        description: Nama perusahaan atau orang yang menjadi tujuan pembayaran tagihan.
       - collect: bill_due_date
-        description: The date the bill is due.
+        description: Tanggal jatuh tempo tagihan.
       - collect: reminder_frequency
-        description: How often the reminder should be sent (once, monthly, weekly).
+        description: Seberapa sering pengingat dikirimkan (sekali, bulanan, mingguan).
       - id: confirm_reminder
         collect: confirmation
         utter: utter_ask_bill_pay_reminder_confirmation
-        description: Asks the user to confirm setting the reminder.
+        description: Meminta pengguna untuk mengkonfirmasi pengaturan pengingat.
         ask_before_filling: true
         next:
           - if: not slots.confirmation

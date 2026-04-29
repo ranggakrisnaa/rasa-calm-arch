@@ -1,13 +1,13 @@
 flows:
   block_card:
-    description: Applies a permanent or temporary block to stolen, lost or compromised banking cards.
-    name: block card
+    description: Memblokir permanen atau sementara kartu yang hilang, dicuri, atau terkompromi.
+    name: blokir kartu
     steps:
       - action: utter_start_block_card
 
       - id: get_bank_card_number
         collect: bank_card_number
-        description: The number of the card user wants to block
+        description: Nomor kartu yang ingin diblokir pengguna
         ask_before_filling: true
 
       - action: check_that_card_exists
@@ -20,11 +20,11 @@ flows:
 
       - id: permanent_or_temporary_block
         collect: card_block_type
-        description: Indicates if the user wants a temporary or permanent block on their card.
+        description: Menunjukkan apakah pengguna ingin pemblokiran sementara atau permanen pada kartunya.
 
       - id: confirm_block_card
         collect: confirmation
-        description: "Confirms the request for card blocking; accepts True or False, yes or no."
+        description: "Konfirmasi permintaan pemblokiran kartu; menerima True atau False, ya atau tidak."
         utter: utter_ask_block_card_confirmation
         ask_before_filling: true
         next:
@@ -37,9 +37,9 @@ flows:
           - else: execute_temporary_freeze
 
       - id: execute_permanent_block
-        action: utter_block_card_successful
+        action: action_block_card
         next: END
 
       - id: execute_temporary_freeze
-        action: utter_freeze_card_successful
+        action: action_block_card
         next: END

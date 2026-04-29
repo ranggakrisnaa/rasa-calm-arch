@@ -1,7 +1,7 @@
 flows:
   list_contacts:
-    name: Show the people in your contacts list along with their details. The user can transfer money to these contacts, so they are valid payees as well.
-    description: show your contact list
+    name: Tampilkan daftar kontak beserta detailnya. Pengguna dapat mentransfer uang ke kontak-kontak ini.
+    description: tampilkan daftar kontak Anda
     steps:
       - action: list_contacts
         next:

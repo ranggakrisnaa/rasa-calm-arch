@@ -18,5 +18,9 @@ models/
 # Database
 db/*.db
 
+# Generated files
+statements/
+.ingest_checksum.json
+
 # OS
 .DS_Store

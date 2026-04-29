@@ -1,7 +1,7 @@
 flows:
   list_cards:
-    name: Show cards along with the account information the cards are linked to.
-    description: show your card list
+    name: Tampilkan daftar kartu beserta informasi rekening yang terhubung.
+    description: tampilkan daftar kartu Anda
     steps:
       - action: list_cards
         next:

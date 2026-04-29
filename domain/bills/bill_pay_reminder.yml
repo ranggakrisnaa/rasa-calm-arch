@@ -20,11 +20,11 @@ slots:
 
 responses:
   utter_ask_biller_name:
-    - text: "Who is the bill for?"
+    - text: "Tagihan ini untuk siapa?"
   utter_ask_bill_due_date:
-    - text: "What date is this bill due?"
+    - text: "Kapan tanggal jatuh tempo tagihan ini?"
   utter_ask_reminder_frequency:
-    - text: "How often should I remind you? Once, monthly, or weekly?"
+    - text: "Seberapa sering saya harus mengingatkan Anda? Sekali, bulanan, atau mingguan?"
       buttons:
         - title: "Once"
           payload: "/SetSlots(reminder_frequency=once)"
@@ -32,7 +32,7 @@ responses:
           payload: "/SetSlots(reminder_frequency=monthly)"
         - title: "Weekly"
           payload: "/SetSlots(reminder_frequency=weekly)"
-    - text: "How often should I remind you? Once, monthly, or weekly?"
+    - text: "Seberapa sering saya harus mengingatkan Anda? Sekali, bulanan, atau mingguan?"
       channel: "browser_audio"
   utter_ask_bill_pay_reminder_confirmation:
     - text: "Just to confirm - I'll setup a reminder to pay {biller_name} on {bill_due_date} ({reminder_frequency})?"

@@ -1,4 +1,7 @@
 version: '3.1'
+actions:
+  - action_download_statement
+
 slots:
   statement_format:
     type: categorical
@@ -10,35 +13,28 @@ slots:
 
 responses:
   utter_ask_statement_month:
-    - text: For which month would you like the statement?
+    - text: Untuk bulan apa Anda ingin mendapatkan mutasi rekening?
   utter_ask_statement_year:
-    - text: For which year would you like the statement?
+    - text: Untuk tahun berapa Anda ingin mendapatkan mutasi rekening?
   utter_ask_statement_format:
-    - text: "Which format would you like your statement in?"
+    - text: "Format apa yang Anda inginkan untuk mutasi rekening?"
       buttons:
         - title: "PDF"
           payload: "/SetSlots(statement_format=pdf)"
         - title: "CSV"
           payload: "/SetSlots(statement_format=csv)"
-    - text: "Which format would you like your statement in, PDF or CSV?"
+    - text: "Format apa yang Anda inginkan, PDF atau CSV?"
       channel: "browser_audio"
   utter_ask_statement_download_confirmation:
-    - text: "Just to confirm, would you like to download your {statement_month} {statement_year} statement as a PDF?"
+    - text: "Konfirmasi — apakah Anda ingin mengunduh mutasi rekening {statement_month} {statement_year} dalam format {statement_format}?"
       buttons:
-        - title: "Yes"
+        - title: "Ya"
           payload: "/SetSlots(confirmation=true)"
-        - title: "No"
+        - title: "Tidak"
           payload: "/SetSlots(confirmation=false)"
-    - text: "Just to confirm, would you like to download your {statement_month} {statement_year} statement as a PDF?"
+    - text: "Apakah Anda ingin mengunduh mutasi rekening {statement_month} {statement_year} dalam format {statement_format}?"
       channel: "browser_audio"
-    - text: "Great! Should I go ahead and download the statement in PDF format for you?"
-      buttons:
-        - title: "Yes"
-          payload: "/SetSlots(confirmation=true)"
-        - title: "No"
-          payload: "/SetSlots(confirmation=false)"
   utter_statement_download_complete:
-    - text: Your statement for {statement_month} {statement_year} in {statement_format}
-        format has been downloaded.
+    - text: "Mutasi rekening {statement_month} {statement_year} dalam format {statement_format} telah berhasil diunduh."
   utter_statement_download_cancelled:
-    - text: Statement download cancelled.
+    - text: Pengunduhan mutasi rekening dibatalkan.

@@ -1,10 +1,9 @@
 flows:
   help:
-    description: This flow addresses user inquiries about the agent's capabilities.
-      It starts by acknowledging the user's request and providing a clear overview of
-      key skills and services. This helps users understand how the agent can assist
-      them effectively.
-    name: help
+    description: Flow ini menjawab pertanyaan pengguna tentang kemampuan agen.
+      Dimulai dengan mengakui permintaan pengguna dan memberikan gambaran jelas
+      tentang layanan yang tersedia. Membantu pengguna memahami cara agen dapat membantu mereka.
+    name: bantuan
     run_pattern_completed: false
     steps:
       - action: utter_help

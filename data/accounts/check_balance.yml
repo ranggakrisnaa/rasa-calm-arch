@@ -1,9 +1,9 @@
 flows:
   check_balance:
     description: |
-      Guides the user through retrieving their account balance by requesting an
-      account number or an account name and returning the balance on the selected account
-    name: check account balance
+      Memandu pengguna untuk melihat saldo rekening mereka dengan meminta
+      nomor atau nama rekening dan menampilkan saldo pada rekening yang dipilih.
+    name: cek saldo rekening
     steps:
       - action: check_balance
       - action: utter_current_balance

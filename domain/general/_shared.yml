@@ -37,3 +37,9 @@ slots:
 session_config:
   session_expiration_time: 60
   carry_over_slots_to_new_session: true
+
+responses:
+  utter_ask_continue_conversation:
+    - text: "Ada hal lain yang bisa saya bantu?"
+      metadata:
+        rephrase: True

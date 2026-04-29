@@ -1,10 +1,10 @@
 flows:
   replace_card:
     description: Replaces an existing card if it’s lost, stolen, damaged, or compromised (including suspected fraud).
-    name: replace card
+    name: ganti kartu
     steps:
       - collect: confirm_correct_card
-        description: "Confirms whether the displayed card is the correct one to replace; accepts True or False, yes or no."
+        description: "Konfirmasi apakah kartu yang ditampilkan adalah kartu yang benar untuk diganti; menerima True atau False, ya atau tidak."
         ask_before_filling: true
         next:
           - if: slots.confirm_correct_card

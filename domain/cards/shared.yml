@@ -9,7 +9,7 @@ slots:
 
 responses:
   utter_bank_card_not_found:
-    - text: "The card number you provided could not be found. Please check and try again."
+    - text: "Nomor kartu yang Anda berikan tidak ditemukan. Silakan periksa dan coba lagi."
 
   utter_ask_bank_card_number:
-    - text: "What is the number of the card you wish to perform this action for?"
+    - text: "Berapa nomor kartu yang ingin Anda gunakan untuk tindakan ini?"

@@ -4,7 +4,7 @@ responses:
   utter_list_cards:
     - text: "You currently have the following bank cards:\n{cards_list}"
   utter_no_cards:
-    - text: "You currently have no bank cards."
+    - text: "Anda saat ini tidak memiliki kartu bank."
 
 slots:
   cards_list:

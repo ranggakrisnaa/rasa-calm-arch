@@ -18,19 +18,19 @@ slots:
 responses:
 
   utter_ask_transfer_limit_type:
-    - text: "Would you like to check your daily or monthly transfer limit?"
+    - text: "Apakah Anda ingin memeriksa batas transfer harian atau bulanan?"
       buttons:
         - title: Daily
           payload: "/SetSlots(transfer_limit_type=daily)"
         - title: Monthly
           payload: "/SetSlots(transfer_limit_type=monthly)"
-    - text: "Would you like to check your daily or monthly transfer limit?"
+    - text: "Apakah Anda ingin memeriksa batas transfer harian atau bulanan?"
       channel: "browser_audio"
 
   utter_transfer_limit_error:
-    - text: "I am sorry, but I couldn't retrieve your transfer limit right now. Please try again later."
+    - text: "Maaf, saya tidak dapat mengambil batas transfer Anda saat ini. Silakan coba lagi nanti."
 
   utter_show_transfer_limit:
-    - text: "Your {transfer_limit_type} transfer limit is ${transfer_limit}."
-    - text: "Your {transfer_limit_type} transfer limit is {transfer_limit} dollars."
+    - text: "Batas transfer {transfer_limit_type} Anda adalah Rp {transfer_limit}."
+    - text: "Batas transfer {transfer_limit_type} Anda adalah {transfer_limit} rupiah."
       channel: "browser_audio"

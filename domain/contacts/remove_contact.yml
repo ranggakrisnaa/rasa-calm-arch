@@ -16,19 +16,19 @@ slots:
 
 responses:
   utter_contact_not_in_list:
-    - text: That contact is not in your list.
+    - text: Kontak tersebut tidak ada dalam daftar Anda.
   utter_remove_contact_error:
-    - text: Something went wrong, please try again.
+    - text: Terjadi kesalahan, silakan coba lagi.
   utter_remove_contact_success:
-     - text: Removed {remove_contact_handle}({remove_contact_name}) from your contacts.
+     - text: Berhasil menghapus {remove_contact_handle}({remove_contact_name}) dari kontak Anda.
   utter_ask_remove_contact_confirmation:
     - buttons:
         - payload: /SetSlots(confirmation=true)
           title: "Yes"
         - payload: /SetSlots(confirmation=false)
-          title: "No, cancel the removal"
-      text: Should I remove {remove_contact_handle} from your contact list?
-    - text: So, should I remove {remove_contact_handle} from your contact list?
+          title: "Tidak, batalkan penghapusan"
+      text: Apakah saya harus menghapus {remove_contact_handle} dari daftar kontak Anda?
+    - text: Jadi, apakah saya harus menghapus {remove_contact_handle} dari daftar kontak Anda?
       channel: "browser_audio"
   utter_remove_contact_cancelled:
-    - text: Okay, I am cancelling this removal of a contact.
+    - text: Baik, saya membatalkan penghapusan kontak ini.

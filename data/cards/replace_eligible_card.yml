@@ -1,17 +1,17 @@
 flows:
   replace_eligible_card:
     description: |
-      Guides the user through replacing an eligible card based on the reason (lost, damaged, or unknown)
-      and addresses potential fraud if needed
-    name: replace eligible card
+      Memandu pengguna mengganti kartu yang memenuhi syarat berdasarkan alasan (hilang, rusak, atau tidak diketahui)
+      dan menangani potensi penipuan jika diperlukan
+    name: ganti kartu yang memenuhi syarat
     steps:
       - collect: replacement_reason
-        description: "Indicates why the user needs to replace their card: lost, damaged, or reason unknown."
+        description: "Menunjukkan mengapa pengguna perlu mengganti kartunya: hilang, rusak, atau alasan tidak diketahui."
         next:
           - if: slots.replacement_reason == "lost"
             then:
               - collect: was_card_used_fraudulently
-                description: "Indicates whether the card has been used for unauthorized or fraudulent transactions; accepts True or False, yes or no."
+                description: "Menunjukkan apakah kartu telah digunakan untuk transaksi tidak sah atau penipuan; menerima True atau False, ya atau tidak."
                 ask_before_filling: true
                 next:
                   - if: slots.was_card_used_fraudulently

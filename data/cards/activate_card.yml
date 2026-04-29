@@ -1,13 +1,13 @@
 flows:
   activate_card:
-    description: Activates user's card.
-    name: activate card
+    description: Mengaktifkan kartu pengguna.
+    name: aktifkan kartu
     steps:
       - action: utter_start_activate_card
 
       - id: get_bank_card_number
         collect: bank_card_number
-        description: The number of the card user wants to activate
+        description: Nomor kartu yang ingin diaktifkan pengguna
         ask_before_filling: true
 
       - action: check_that_card_exists
@@ -20,7 +20,7 @@ flows:
 
       - id: activation_confirmation
         collect: confirmation
-        description: "Confirms the request for a card activation; accepts True or False, yes or no."
+        description: "Konfirmasi permintaan aktivasi kartu; menerima True atau False, ya atau tidak."
         utter: utter_ask_activate_card_confirmation
         ask_before_filling: true
         next:

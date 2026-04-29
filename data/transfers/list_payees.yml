@@ -1,9 +1,9 @@
 flows:
   list_payees:
-    name: list payees
+    name: daftar penerima pembayaran
     description: |
-      List your payees or authorised recipients for money transfers. 
-      Show the people in your contact list who are valid payees you can transfer money to.
+      Tampilkan daftar penerima atau pihak yang berwenang untuk transfer uang.
+      Tampilkan orang-orang di daftar kontak yang merupakan penerima valid untuk transfer.
     steps:
       - action: list_payees
         next: END

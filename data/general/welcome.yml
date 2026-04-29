@@ -2,9 +2,9 @@ flows:
   welcome:
     if: False
     description: |
-      This flow is designed to greet and onboard new users who initiate a welcome intent.
-      It begins with an initial greeting message to establish a friendly interaction.
-    name: say hello
+      Flow ini dirancang untuk menyapa dan mengarahkan pengguna baru yang memulai percakapan.
+      Dimulai dengan pesan sambutan awal untuk membangun interaksi yang ramah.
+    name: ucapkan halo
     run_pattern_completed: false
     steps:
       - action: utter_greeting
