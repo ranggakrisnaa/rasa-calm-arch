@@ -32,15 +32,15 @@ responses:
     - condition: not slots.full_transaction_list
       text: "Your last recent transactions are:\n\n {transactions_list}"
   utter_no_next_option:
-    - text: "Ok."
+    - text: "Baik."
   utter_ask_list_transactions_next_option:
-    - text: Would you like to do any of the following?
+    - text: Apakah Anda ingin melakukan salah satu berikut ini?
       buttons:
         - payload: "/SetSlots(list_transactions_next_option=show_scheduled_transactions)"
-          title: "Show scheduled transactions"
+          title: "Tampilkan transaksi terjadwal"
         - payload: "/SetSlots(list_transactions_next_option=show_all_transactions)"
-          title: "List all transactions"
+          title: "Daftar semua transaksi"
         - payload: "/SetSlots(list_transactions_next_option=none_of_the_above)"
-          title: "None of the above"
-    - text: Would you like see all transactions, only scheduled transactions, or none of the above?
+          title: "Tidak ada yang di atas"
+    - text: Apakah Anda ingin melihat semua transaksi, hanya transaksi terjadwal, atau tidak ada yang di atas?
       channel: "browser_audio"

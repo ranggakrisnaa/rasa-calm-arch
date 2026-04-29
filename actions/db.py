@@ -1,25 +1,107 @@
 import os
-import shutil
-import tempfile
-from typing import Any, List
+from datetime import datetime
+from typing import List
 
+from dotenv import load_dotenv
 from pydantic import BaseModel
+from sqlalchemy import (
+    BigInteger,
+    Column,
+    DateTime,
+    ForeignKey,
+    Numeric,
+    String,
+    create_engine,
+    func,
+)
+from sqlalchemy.orm import DeclarativeBase, Session, relationship
 
-from rasa.nlu.utils import write_json_to_file
-from rasa.shared.utils.io import read_json_file
+load_dotenv()
 
-ORIGIN_DB_PATH = "db"
-CONTACTS = "contacts.json"
-TRANSACTIONS = "transactions.json"
-MY_ACCOUNT = "my_account.json"
-CARDS = "cards.json"
+_host = os.getenv("PGVECTOR_HOST", "localhost")
+_port = os.getenv("PGVECTOR_PORT", "5434")
+_db = os.getenv("PGVECTOR_DB", "rasa")
+_user = os.getenv("PGVECTOR_USER", "postgres")
+_pass = os.getenv("PGVECTOR_PASSWORD", "postgres")
+
+DATABASE_URL = f"postgresql+psycopg2://{_user}:{_pass}@{_host}:{_port}/{_db}"
+engine = create_engine(DATABASE_URL, pool_pre_ping=True)
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+class UserRow(Base):
+    __tablename__ = "users"
+    id = Column(BigInteger, primary_key=True, autoincrement=True)
+    handle = Column(String(100), unique=True, nullable=False)
+    created_at = Column(DateTime, server_default=func.now())
+
+    account = relationship("AccountRow", back_populates="user", uselist=False)
+    contacts = relationship("ContactRow", back_populates="user")
+    cards = relationship("CardRow", back_populates="user")
+    transactions = relationship("TransactionRow", back_populates="user")
+
+
+class AccountRow(Base):
+    __tablename__ = "accounts"
+    id = Column(BigInteger, primary_key=True, autoincrement=True)
+    user_id = Column(BigInteger, ForeignKey("users.id"), nullable=False)
+    handle = Column(String(100), nullable=False)
+    funds = Column(Numeric(15, 2), nullable=False, default=0)
+    daily_limit = Column(Numeric(15, 2), nullable=False, default=1000)
+    monthly_limit = Column(Numeric(15, 2), nullable=False, default=100000)
+    created_at = Column(DateTime, server_default=func.now())
+
+    user = relationship("UserRow", back_populates="account")
+
+
+class ContactRow(Base):
+    __tablename__ = "contacts"
+    id = Column(BigInteger, primary_key=True, autoincrement=True)
+    user_id = Column(BigInteger, ForeignKey("users.id"), nullable=False)
+    name = Column(String(100), nullable=False)
+    handle = Column(String(100), nullable=False)
+    created_at = Column(DateTime, server_default=func.now())
+
+    user = relationship("UserRow", back_populates="contacts")
+
+
+class CardRow(Base):
+    __tablename__ = "cards"
+    id = Column(BigInteger, primary_key=True, autoincrement=True)
+    user_id = Column(BigInteger, ForeignKey("users.id"), nullable=False)
+    name = Column(String(100), nullable=False)
+    handle = Column(String(100), nullable=False)
+    number = Column(String(20), nullable=False)
+    expiration_date = Column(String(20), nullable=False)
+    cvv = Column(String(10), nullable=False)
+    status = Column(String(20), nullable=False, default="active")
+    created_at = Column(DateTime, server_default=func.now())
+
+    user = relationship("UserRow", back_populates="cards")
+
+
+class TransactionRow(Base):
+    __tablename__ = "transactions"
+    id = Column(BigInteger, primary_key=True, autoincrement=True)
+    user_id = Column(BigInteger, ForeignKey("users.id"), nullable=False)
+    datetime = Column(DateTime, nullable=False)
+    recipient = Column(String(100), nullable=False)
+    sender = Column(String(100), nullable=False)
+    amount = Column(Numeric(15, 2), nullable=False)
+    description = Column(String(255))
+    created_at = Column(DateTime, server_default=func.now())
+
+    user = relationship("UserRow", back_populates="transactions")
 
 
 class MyAccount(BaseModel):
     account: str
-    funds: int
-    daily_limit: int
-    monthly_limit: int
+    funds: float
+    daily_limit: float
+    monthly_limit: float
 
 
 class Transaction(BaseModel):
@@ -30,14 +112,10 @@ class Transaction(BaseModel):
     description: str
 
     def stringify(self) -> str:
-        from datetime import datetime
-
-        parsed_date = datetime.strptime(self.datetime, "%Y-%m-%dT%H:%M:%S.%f")
-        formatted_date = parsed_date.strftime("%Y-%m-%d %H:%M:%S")
-
+        parsed = datetime.fromisoformat(self.datetime)
         return (
             f"- {self.amount} from {self.sender} to "
-            f"{self.recipient}: {self.description} ({formatted_date})"
+            f"{self.recipient}: {self.description} ({parsed.strftime('%Y-%m-%d %H:%M:%S')})"
         )
 
 
@@ -55,63 +133,155 @@ class Card(BaseModel):
     status: str
 
 
-def get_session_db_path(session_id: str) -> str:
-    tempdir = tempfile.gettempdir()
-    project_name = "rasa-calm-demo"
-    return os.path.join(tempdir, project_name, session_id)
+def _get_or_create_user(session: Session, session_id: str) -> UserRow:
+    user = session.query(UserRow).filter_by(handle=session_id).first()
+    if not user:
+        user = UserRow(handle=session_id)
+        session.add(user)
+        session.flush()
 
-
-def prepare_db_file(session_id: str, db: str) -> str:
-    session_db_path = get_session_db_path(session_id)
-    os.makedirs(session_db_path, exist_ok=True)
-    destination_file = os.path.join(session_db_path, db)
-    if not os.path.exists(destination_file):
-        origin_file = os.path.join(ORIGIN_DB_PATH, db)
-        shutil.copy(origin_file, destination_file)
-    return destination_file
-
-
-def read_db(session_id: str, db: str) -> Any:
-    db_file = prepare_db_file(session_id, db)
-    return read_json_file(db_file)
-
-
-def write_db(session_id: str, db: str, data: Any) -> None:
-    db_file = prepare_db_file(session_id, db)
-    write_json_to_file(db_file, data)
-
-
-def get_contacts(session_id: str) -> List[Contact]:
-    return [Contact(**item) for item in read_db(session_id, CONTACTS)]
-
-
-def get_cards(session_id: str) -> List[Card]:
-    return [Card(**item) for item in read_db(session_id, CARDS)]
-
-
-def get_transactions(session_id: str) -> List[Transaction]:
-    return [Transaction(**item) for item in read_db(session_id, TRANSACTIONS)]
+        session.add(
+            AccountRow(
+                user_id=user.id,
+                handle=session_id,
+                funds=4200.0,
+                daily_limit=1000.0,
+                monthly_limit=100000.0,
+            )
+        )
+        session.add_all(
+            [
+                ContactRow(user_id=user.id, name="Joe", handle="@JoeMyers"),
+                ContactRow(user_id=user.id, name="Mary", handle="@MaryLu"),
+            ]
+        )
+        session.add_all(
+            [
+                CardRow(
+                    user_id=user.id,
+                    name="Mastercard",
+                    handle="@Mastercard",
+                    number="5678901234567890",
+                    expiration_date="2025-12-31",
+                    cvv="123",
+                    status="active",
+                ),
+                CardRow(
+                    user_id=user.id,
+                    name="Visa",
+                    handle="@Visa",
+                    number="4567890123456789",
+                    expiration_date="2025-12-31",
+                    cvv="123",
+                    status="active",
+                ),
+            ]
+        )
+        seed_transactions = [
+            ("2023-06-20T19:15:45", "Anna",  "self",  120.0, "tiket konser"),
+            ("2023-06-18T08:22:10", "self",   "Tom",    25.0, "belanja bulanan"),
+            ("2023-06-13T14:35:00", "Paul",   "self",   45.0, "malam film"),
+            ("2023-05-28T13:09:50", "Mary",   "self",   35.0, "hadiah ulang tahun"),
+            ("2023-05-22T15:15:15", "Joe",    "self",   22.0, "piknik"),
+            ("2023-04-19T16:37:05", "Joe",    "self",  250.0, "deposit apartemen"),
+            ("2023-04-10T20:44:12", "Ben",    "self",   13.0, "camilan bioskop"),
+        ]
+        for dt, recipient, sender, amount, desc in seed_transactions:
+            session.add(TransactionRow(
+                user_id=user.id,
+                datetime=datetime.fromisoformat(dt),
+                recipient=recipient,
+                sender=sender,
+                amount=amount,
+                description=desc,
+            ))
+        session.commit()
+    return user
 
 
 def get_account(session_id: str) -> MyAccount:
-    return MyAccount(**read_db(session_id, MY_ACCOUNT))
+    with Session(engine) as s:
+        user = _get_or_create_user(s, session_id)
+        a = user.account
+        return MyAccount(
+            account=a.handle,
+            funds=float(a.funds),
+            daily_limit=float(a.daily_limit),
+            monthly_limit=float(a.monthly_limit),
+        )
 
 
 def write_account(session_id: str, account: MyAccount) -> None:
-    write_db(session_id, MY_ACCOUNT, account.dict())
+    with Session(engine) as s:
+        user = _get_or_create_user(s, session_id)
+        user.account.funds = account.funds
+        s.commit()
+
+
+def get_contacts(session_id: str) -> List[Contact]:
+    with Session(engine) as s:
+        user = _get_or_create_user(s, session_id)
+        return [Contact(name=c.name, handle=c.handle) for c in user.contacts]
 
 
 def add_contact(session_id: str, contact: Contact) -> None:
-    contacts = get_contacts(session_id)
-    contacts.append(contact)
-    write_db(session_id, CONTACTS, [c.dict() for c in contacts])
-
-
-def add_transaction(session_id: str, transaction: Transaction) -> None:
-    transactions = get_transactions(session_id)
-    transactions.append(transaction)
-    write_db(session_id, TRANSACTIONS, [t.dict() for t in transactions])
+    with Session(engine) as s:
+        user = _get_or_create_user(s, session_id)
+        s.add(ContactRow(user_id=user.id, name=contact.name, handle=contact.handle))
+        s.commit()
 
 
 def write_contacts(session_id: str, contacts: List[Contact]) -> None:
-    write_db(session_id, CONTACTS, [c.dict() for c in contacts])
+    with Session(engine) as s:
+        user = _get_or_create_user(s, session_id)
+        s.query(ContactRow).filter_by(user_id=user.id).delete()
+        for c in contacts:
+            s.add(ContactRow(user_id=user.id, name=c.name, handle=c.handle))
+        s.commit()
+
+
+def get_cards(session_id: str) -> List[Card]:
+    with Session(engine) as s:
+        user = _get_or_create_user(s, session_id)
+        return [
+            Card(
+                name=c.name,
+                number=c.number,
+                expiration_date=c.expiration_date,
+                cvv=c.cvv,
+                handle=c.handle,
+                status=c.status,
+            )
+            for c in user.cards
+        ]
+
+
+def get_transactions(session_id: str) -> List[Transaction]:
+    with Session(engine) as s:
+        user = _get_or_create_user(s, session_id)
+        return [
+            Transaction(
+                datetime=t.datetime.isoformat(),
+                recipient=t.recipient,
+                sender=t.sender,
+                amount=str(t.amount),
+                description=t.description or "",
+            )
+            for t in user.transactions
+        ]
+
+
+def add_transaction(session_id: str, transaction: Transaction) -> None:
+    with Session(engine) as s:
+        user = _get_or_create_user(s, session_id)
+        s.add(
+            TransactionRow(
+                user_id=user.id,
+                datetime=datetime.fromisoformat(transaction.datetime),
+                recipient=transaction.recipient,
+                sender=transaction.sender,
+                amount=float(transaction.amount),
+                description=transaction.description,
+            )
+        )
+        s.commit()

@@ -11,7 +11,7 @@ actions:
 
 responses:
   utter_current_balance:
-    - text: "Your current account balance is {current_balance}."
-    - text: "You have {current_balance} available in your {bank_name} account."
-    - text: "Your current account balance is {current_balance} dollars."
+    - text: "Saldo rekening Anda saat ini adalah {current_balance}."
+    - text: "Anda memiliki {current_balance} di rekening {bank_name} Anda."
+    - text: "Saldo rekening Anda saat ini adalah {current_balance} rupiah."
       channel: "browser_audio"

@@ -7,7 +7,6 @@ actions:
   - validate_payee
 
 slots:
-
   transfer_type:
     type: categorical
     values:
@@ -71,20 +70,20 @@ slots:
 
 responses:
   utter_ask_transfer_type:
-    - text: What type of transfer would you like to make?
+    - text: Jenis transfer apa yang ingin Anda lakukan?
       buttons:
         - title: Send to someone else (domestic)
           payload: /SetSlots(transfer_type=third party)
         - title: Transfer between your own accounts
           payload: /SetSlots(transfer_type=self transfer)
-    - text: Would you like to make a third party domestic transfer or just move money between your accounts?
+    - text: Apakah Anda ingin melakukan transfer pihak ketiga domestik atau hanya memindahkan uang antar rekening Anda?
       channel: "browser_audio"
 
   utter_inform_on_wrong_transfer_type:
-    - text: That doesn't seem like a valid transfer type.
+    - text: Itu tampaknya bukan jenis transfer yang valid.
 
   utter_ask_transfer_timing_type:
-    - text: Let me know when you'd like this transfer to happen?
+    - text: Beri tahu saya kapan Anda ingin transfer ini dilakukan?
       buttons:
         - title: Send now
           payload: /SetSlots(transfer_timing_type=immediate)
@@ -92,7 +91,7 @@ responses:
           payload: /SetSlots(transfer_timing_type=scheduled)
         - title: Set it up as a recurring payment
           payload: /SetSlots(transfer_timing_type=recurring)
-    - text: Would you like this transfer to execute immediately, schedule it for a later date or actually set it up as a new recurring payment?
+    - text: Apakah Anda ingin transfer ini dieksekusi segera, dijadwalkan untuk nanti, atau diatur sebagai pembayaran berulang baru?
       channel: "browser_audio"
 
   utter_inform_on_wrong_transfer_timing_type:
@@ -101,32 +100,29 @@ responses:
         You can choose to send it now, schedule it for later, or set it up as a recurring payment.
 
   utter_transfer_money_insufficient_funds:
-    - text: "I'm sorry, but there aren't enough funds available in your account for this transfer amount."
+    - text: "Maaf, dana di rekening Anda tidak mencukupi untuk jumlah transfer ini."
       metadata:
         rephrase: True
-
   utter_ask_schedule_transaction_date:
-    - text: "What date would you like to schedule this transfer for?"
+    - text: "Tanggal berapa Anda ingin menjadwalkan transfer ini?"
       metadata:
         rephrase: True
-
   utter_ask_schedule_transaction_time:
-    - text: "What time on that day should I process the transfer?"
+    - text: "Jam berapa pada hari itu saya harus memproses transfer?"
       metadata:
         rephrase: True
-
   utter_ask_recurrent_payment_type:
-    - text: What type of payment would you like to set up?
+    - text: Jenis pembayaran apa yang ingin Anda atur?
       buttons:
         - title: Direct Debit
           payload: /SetSlots(recurrent_payment_type=direct debit)
         - title: Standing Order
           payload: /SetSlots(recurrent_payment_type=standing order)
-    - text: Should this payment be a direct debit or is it a standing order?
+    - text: Apakah pembayaran ini debit langsung atau perintah tetap?
       channel: "browser_audio"
 
   utter_ask_recurrent_payment_frequency:
-    - text: How often should the payment be made?
+    - text: Seberapa sering pembayaran harus dilakukan?
       buttons:
         - title: Weekly
           payload: /SetSlots(recurrent_payment_frequency=weekly)
@@ -134,29 +130,26 @@ responses:
           payload: /SetSlots(recurrent_payment_frequency=monthly)
         - title: Yearly
           payload: /SetSlots(recurrent_payment_frequency=yearly)
-    - text: "Should this recurring payment be done once every week, once every month or once every year?"
+    - text: "Apakah pembayaran berulang ini dilakukan setiap minggu, setiap bulan, atau setiap tahun?"
       channel: "browser_audio"
 
   utter_ask_recurrent_payment_start_date:
-    - text: "When would you like the recurring payments to start?"
+    - text: "Kapan Anda ingin pembayaran berulang dimulai?"
       metadata:
         rephrase: True
-
   utter_ask_recurrent_payment_end_date:
-    - text: "When should the recurring payments stop?"
+    - text: "Kapan pembayaran berulang harus berhenti?"
       metadata:
         rephrase: True
-
   utter_invalid_recurrent_payment_end_date:
-    - text: "The end date needs to be after the start date. Could you give me a valid end date for the recurring payment?"
+    - text: "Tanggal akhir harus setelah tanggal mulai. Bisakah Anda memberikan tanggal akhir yang valid?"
       metadata:
         rephrase: True
-
   utter_ask_self_transfer_source_account:
-    - text: Which account do you want to transfer money from - savings or checking?
+    - text: Dari rekening mana Anda ingin mentransfer uang - tabungan atau giro?
 
   utter_ask_self_transfer_destination_account:
-    - text: Which account you want to transfer money to - savings or checking?
+    - text: Ke rekening mana Anda ingin mentransfer uang - tabungan atau giro?
 
   utter_ask_immediate_transfer_confirmation:
     - text: |
@@ -217,28 +210,28 @@ responses:
       channel: "browser_audio"
 
   utter_self_transfer_completed:
-    - text: Successfully transferred {amount_of_money} dollars from {self_transfer_source_account} to {self_transfer_destination_account}.
+    - text: Berhasil mentransfer {amount_of_money} rupiah dari {self_transfer_source_account} ke {self_transfer_destination_account}.
 
   utter_transfer_failed:
-    - text: Something went wrong. Couldn't complete the transfer.
+    - text: Terjadi kesalahan. Transfer tidak dapat diselesaikan.
 
   utter_transfer_completed:
-    - text: Successfully transferred {amount_of_money} dollars to {recipient_account}.
+    - text: Berhasil mentransfer {amount_of_money} rupiah ke {recipient_account}.
 
   utter_transfer_cancelled:
-    - text: Okay cancelling the transfer.
+    - text: Baik, membatalkan transfer.
 
   utter_schedule_transaction_complete:
-    - text: Transfer has been scheduled.
+    - text: Transfer telah dijadwalkan.
 
   utter_recurring_payment_setup_complete:
-    - text: Your recurring payment to {recipient_account} has been set up.
+    - text: Pembayaran berulang ke {recipient_account} telah diatur.
 
   utter_recurring_payment_setup_failed:
-      - text: Sorry, your payment could not be set up.
+    - text: Maaf, pembayaran Anda tidak dapat diatur.
 
   utter_recurring_payment_setup_failed_handover:
-    - text: Let me connect you to an agent, to get the details of what happened to your payment.
+    - text: Biarkan saya menghubungkan Anda ke agen untuk mendapatkan detail tentang apa yang terjadi pada pembayaran Anda.
 
   utter_recurring_payment_setup_cancelled:
-      - text: Your payment has been cancelled.
+    - text: Pembayaran Anda telah dibatalkan.

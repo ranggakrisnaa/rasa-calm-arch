@@ -1,4 +1,7 @@
-version: '3.1'
+version: "3.1"
+actions:
+  - action_block_card
+
 slots:
   card_block_type:
     type: categorical
@@ -6,47 +9,47 @@ slots:
       - permanent
       - temporary
     mappings:
-    - type: from_llm
+      - type: from_llm
 
 responses:
   utter_start_block_card:
-    - text: "I can help you block your card right away."
+    - text: "Saya dapat membantu memblokir kartu Anda segera."
       metadata:
         rephrase: True
   utter_ask_card_block_type:
-    - text: "Would you like to permanently block your card or just freeze it temporarily?"
+    - text: "Apakah Anda ingin memblokir kartu secara permanen atau hanya membekukannya sementara?"
       buttons:
-        - title: "Block permanently"
+        - title: "Blokir permanen"
           payload: /SetSlots(card_block_type=permanent)
-        - title: "Freeze temporarily"
+        - title: "Bekukan sementara"
           payload: /SetSlots(card_block_type=temporary)
-    - text: "Would you like to permanently block your card or just freeze it temporarily?"
+    - text: "Apakah Anda ingin memblokir kartu secara permanen atau hanya membekukannya sementara?"
       channel: "browser_audio"
   utter_block_card_successful:
-    - text: "Done! Your card has been permanently blocked."
+    - text: "Selesai! Kartu Anda telah diblokir secara permanen."
   utter_block_card_cancelled:
-    - text: "No problem! I've cancelled the block request. Your card remains active."
+    - text: "Tidak masalah! Permintaan blokir dibatalkan. Kartu Anda tetap aktif."
   utter_ask_block_card_confirmation:
     - condition: slots.card_block_type == "permanent"
-      text: "Are you sure you want to permanently block the card {bank_card_number}?"
+      text: "Apakah Anda yakin ingin memblokir permanen kartu {bank_card_number}?"
       buttons:
-        - title: "Yes"
+        - title: "Ya"
           payload: "/SetSlots(confirmation=true)"
-        - title: "No"
+        - title: "Tidak"
           payload: "/SetSlots(confirmation=false)"
     - condition: slots.card_block_type == "temporary"
-      text: "Are you sure you want to temporarily freeze the card {bank_card_number}?"
+      text: "Apakah Anda yakin ingin membekukan sementara kartu {bank_card_number}?"
       buttons:
-        - title: "Yes"
+        - title: "Ya"
           payload: "/SetSlots(confirmation=true)"
-        - title: "No"
+        - title: "Tidak"
           payload: "/SetSlots(confirmation=false)"
     - condition: slots.card_block_type == "permanent"
-      text: "Are you sure you want to permanently block the card {bank_card_number}?"
+      text: "Apakah Anda yakin ingin memblokir permanen kartu {bank_card_number}?"
       channel: "browser_audio"
     - condition: slots.card_block_type == "temporary"
-      text: "Are you sure you want to temporarily freeze the card {bank_card_number}?"
+      text: "Apakah Anda yakin ingin membekukan sementara kartu {bank_card_number}?"
       channel: "browser_audio"
 
   utter_freeze_card_successful:
-    - text: "Your card has been temporarily frozen."
+    - text: "Kartu Anda telah dibekukan sementara."

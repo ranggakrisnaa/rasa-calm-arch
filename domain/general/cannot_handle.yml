@@ -1,8 +1,6 @@
 responses:
   utter_no_relevant_answer_found:
-    - text: "I'm sorry, I can't help with that request. You can try asking about your {bank_name} account balance, transfers, card management, or say 'help' to see what I can do."
+    - text: "Maaf, saya tidak dapat membantu dengan permintaan itu. Coba tanyakan tentang saldo rekening, transfer, manajemen kartu, atau katakan 'bantuan'."
       metadata:
         rephrase: True
-    - text: "I'm not able to assist with that. I can help with {bank_name} banking tasks like checking balances, managing cards, or transferring money. What would you like to do?"
-      metadata:
-        rephrase: True
+    - text: "Saya tidak dapat membantu dengan itu. Saya bisa membantu dengan layanan perbankan seperti cek saldo, manajemen kartu, atau transfer uang. Apa yang ingin Anda lakukan?"

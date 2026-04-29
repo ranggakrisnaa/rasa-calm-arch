@@ -7,7 +7,7 @@ slots:
   add_contact_name:
     type: text
     mappings:
-    - type: from_llm
+      - type: from_llm
   add_contact_handle:
     type: text
     mappings:
@@ -15,25 +15,25 @@ slots:
 
 responses:
   utter_ask_add_contact_confirmation:
-    - text: Do you want to add {add_contact_name}({add_contact_handle}) to your contacts?
+    - text: Apakah Anda ingin menambahkan {add_contact_name}({add_contact_handle}) ke kontak Anda?
       buttons:
         - payload: "/SetSlots(confirmation=true)"
           title: "Yes"
         - payload: "/SetSlots(confirmation=true)"
-          title: "No, cancel"
-    - text: Do you want to add {add_contact_name}({add_contact_handle}) to your contacts?
+          title: "Tidak, batalkan"
+    - text: Apakah Anda ingin menambahkan {add_contact_name}({add_contact_handle}) ke kontak Anda?
       channel: "browser_audio"
   utter_ask_add_contact_handle:
-    - text: "What's the account handle or number for this contact? Example: @shaun"
+    - text: "Berapa handle atau nomor rekening kontak ini? Contoh: @budi"
       metadata:
         rephrase: True
   utter_ask_add_contact_name:
-    - text: "What's the name of this contact?"
+    - text: "Siapa nama kontak ini?"
   utter_add_contact_error:
-    - text: "I'm sorry, something went wrong while adding the contact. Please try again."
+    - text: "Maaf, terjadi kesalahan saat menambahkan kontak. Silakan coba lagi."
   utter_add_contact_cancelled:
-    - text: "No problem! I've cancelled adding the contact."
+    - text: "Tidak masalah! Penambahan kontak dibatalkan."
   utter_contact_already_exists:
-    - text: "You already have a contact with that handle in your list."
+    - text: "Anda sudah memiliki kontak dengan handle tersebut."
   utter_contact_added:
-    - text: "Great! I've added {add_contact_name} to your contacts."
+    - text: "Bagus! Saya telah menambahkan {add_contact_name} ke kontak Anda."

@@ -5,10 +5,16 @@ Rasa akan POST response bot ke http://localhost:5034/bot
 """
 
 import json
+from pathlib import Path
 from fastapi import FastAPI, Request
+from fastapi.staticfiles import StaticFiles
 import uvicorn
 
 app = FastAPI()
+
+STATEMENTS_DIR = Path("statements")
+STATEMENTS_DIR.mkdir(exist_ok=True)
+app.mount("/statements", StaticFiles(directory=STATEMENTS_DIR), name="statements")
 
 
 @app.post("/bot")

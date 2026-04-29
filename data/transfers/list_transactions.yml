@@ -1,10 +1,9 @@
 flows:
   list_transactions:
-    name: Show Recent Transactions
+    name: Tampilkan Transaksi Terbaru
     description: |
-      Enables users to quickly view their most recent account transactions. 
-      After presenting these, the users has the option to view their scheduled (upcoming) 
-      transactions.
+      Memungkinkan pengguna melihat transaksi rekening terbaru mereka dengan cepat.
+      Setelah ditampilkan, pengguna dapat memilih untuk melihat transaksi terjadwal.
     steps:
       - action: list_transactions
       - action: utter_transactions
@@ -24,9 +23,9 @@ flows:
         link: list_all_transactions
 
   list_all_transactions:
-    name: View All Transactions
+    name: Lihat Semua Transaksi
     description: |
-      Enables users to view all of their account transactions.
+      Memungkinkan pengguna melihat semua transaksi rekening mereka.
     if: False
     steps:
       - set_slots:
@@ -37,10 +36,10 @@ flows:
          - full_transaction_list: false
 
   list_scheduled_transactions:
-    name: List scheduled Transactions
+    name: Daftar Transaksi Terjadwal
     if: False
     description: |
-      Shows only the upcoming scheduled transactions of the account.
+      Menampilkan hanya transaksi terjadwal yang akan datang pada rekening.
     steps:
     - action: utter_scheduled_transactions
       next: END

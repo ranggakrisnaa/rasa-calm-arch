@@ -1,10 +1,10 @@
 flows:
   remove_contact:
-    name: remove a contact
-    description: Remove somebody and their details from your contacts list.
+    name: hapus kontak
+    description: Hapus seseorang dan detail mereka dari daftar kontak Anda.
     steps:
       - collect: remove_contact_handle
-        description: The handle or username starting with @ of the contact to be removed.
+        description: Handle atau nama pengguna yang diawali @ dari kontak yang akan dihapus.
       - collect: confirmation
         utter: utter_ask_remove_contact_confirmation
         description: Confirms whether the user wishes to proceed; accepts True or False, yes or no.

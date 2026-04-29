@@ -1,11 +1,11 @@
 # Simple thumbs up/down feedback flow
 flows:
   leave_feedback:
-    description: This flow collects simple thumbs up or thumbs down feedback
+    description: Flow ini mengumpulkan feedback sederhana berupa jempol ke atas atau ke bawah
     if: False # Flow guard to prevent direct triggering
     steps:
       - collect: feedback_rating
-        description: Ask user for thumbs up or thumbs down feedback
+        description: Tanyakan kepada pengguna feedback jempol ke atas atau ke bawah
       - id: feedback_response
         noop: true
         next:

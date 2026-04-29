@@ -1,15 +1,15 @@
 flows:
   add_contact:
-    description: Add a person with their contact details to your contacts list to enable simplified payments.
-    name: add a contact
+    description: Tambahkan seseorang beserta detail kontaknya ke daftar kontak Anda untuk memudahkan pembayaran.
+    name: tambah kontak
     steps:
       - collect: add_contact_handle
-        description: The persons handle or username starting with @.
+        description: Handle atau nama pengguna orang tersebut yang diawali dengan @.
       - collect: add_contact_name
-        description: a name of a person
+        description: nama seseorang
       - collect: confirmation
         utter: utter_ask_add_contact_confirmation
-        description: Confirms whether the user wishes to proceed; accepts True or False, yes or no.
+        description: Konfirmasi apakah pengguna ingin melanjutkan; menerima True atau False, ya atau tidak.
         ask_before_filling: true
         next:
           - if: not slots.confirmation

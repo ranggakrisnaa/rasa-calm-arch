@@ -1,6 +1,6 @@
 flows: 
   goodbye:
-    description: Handle user goodbye messages, say farewell, and collect feedback
+    description: Tangani pesan perpisahan pengguna, ucapkan selamat tinggal, dan kumpulkan feedback
     steps:
       - action: utter_goodbye
       - link: leave_feedback

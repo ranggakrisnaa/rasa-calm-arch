@@ -1,12 +1,14 @@
 recipe: default.v1
-language: en
+language: id
 assistant_id: another-fractal
 pipeline:
 - name: SearchReadyLLMCommandGenerator
   llm:
     model_group: openai-gpt-5-1
   flow_retrieval:
-    active: false
+    active: true
+    embeddings:
+      model_group: openai-embeddings
 policies:
 - name: FlowPolicy
 - name: EnterpriseSearchPolicy

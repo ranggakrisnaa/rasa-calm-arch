@@ -1,6 +1,6 @@
 flows:
   bot_challenge:
-    name: bot challenge
-    description: This flow clarifies that the user is talking to a chatbot, when the user ask if they are talking to a chatbot or a human
+    name: tantangan bot
+    description: Flow ini menjelaskan bahwa pengguna sedang berbicara dengan chatbot, ketika pengguna bertanya apakah mereka berbicara dengan bot atau manusia
     steps:
       - action: utter_bot_challenge
